@@ -21,8 +21,7 @@ void Flange::display() const
 	cout << " No of Bolts" << Bolts << endl;
 }
 
-void Flange::getID() const
+int Flange::getID() const
 {
-	cout << " id  " << id << endl;
-
+	return id;
 }

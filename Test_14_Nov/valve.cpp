@@ -22,8 +22,7 @@ void Valve::display() const
 	cout << " valve type " << valve_type << endl;
 }
 
-void Valve::getID() const
+int Valve::getID() const
 {
-	cout << " id  " << id << endl;
-
+	return id;
 }

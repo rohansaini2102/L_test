@@ -1,6 +1,7 @@
 #include <iostream>
+#include "Cadpart.h"
 #include "Pipe.h"
-#include "Valve.h"
+#include "valve.h"
 #include "flanges.h"
 #include "repo.h"
 using namespace std;

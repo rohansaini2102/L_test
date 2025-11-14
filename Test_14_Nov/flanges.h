@@ -10,5 +10,5 @@ public:
 	Flange(int id, string n, string m, double d, int t);
 	~Flange();
 	void display() const override;
-	virtual void getID() const override;
+	virtual int getID() const override;
 };

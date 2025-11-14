@@ -26,8 +26,7 @@ void Pipe::display() const
 	cout << " height " << height << endl;
 }
 
-void Pipe::getID() const
+int Pipe::getID() const
 {
-	cout << " id  " << id << endl;
-
+	return id;
 }

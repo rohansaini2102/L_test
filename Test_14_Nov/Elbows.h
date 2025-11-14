@@ -12,5 +12,5 @@ public:
 
 	~Elbows();
 	void display() const override;
-	virtual void getID() const override;
+	virtual int getID() const override;
 };

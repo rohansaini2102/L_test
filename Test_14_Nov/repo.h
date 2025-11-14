@@ -2,6 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include <stdexcept>
+#include <iostream>
 using namespace std;
 
 
@@ -26,25 +27,33 @@ public:
 
 	T* find(int id) {
 		for (auto p : items)
-			if (p->getId() == id)
+			if (p->getID() == id)
 				return p;
 		throw runtime_error("Part Not Found!");
 	}
 
 
 	void remove(int id_) {
-		auto it = remove_if(items.begin(), items.end(), [&](T* p) {
-			return p->getId() == id_;
-			});
-
-
-		if (it == items.end())
+		// Check if part exists first
+		bool found = false;
+		for (auto p : items) {
+			if (p->getID() == id_) {
+				found = true;
+				break;
+			}
+		}
+		
+		if (!found)
 			throw runtime_error("Part Not Found!");
 
-
-		for (auto itr = it; itr != items.end(); ++itr)
-			delete* itr;
-
+		// Remove and delete matching elements
+		auto it = remove_if(items.begin(), items.end(), [&](T* p) {
+			if (p->getID() == id_) {
+				delete p;
+				return true;
+			}
+			return false;
+			});
 
 		items.erase(it, items.end());
 	}

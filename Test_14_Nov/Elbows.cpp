@@ -21,8 +21,7 @@ void Elbows::display() const
 	cout << " Diameter " << diameter << endl;
 	cout << " Elbows type " << Elbows_type << endl;
 }
-void Elbows::getID() const
+int Elbows::getID() const
 {
-	cout << " id  " << id << endl;
-
+	return id;
 }
